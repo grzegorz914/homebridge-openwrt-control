@@ -203,8 +203,8 @@ class OpenWrt extends EventEmitter {
                 };
             });
 
-            // SSIDs list
-            const ssids = Object.entries(wirelessInfo?.values || {}).filter(([, data]) => data['.type'] === 'wifi-iface').map(([key, data]) => {
+            // SSIDs list, a section without a network name is never shown
+            const ssids = Object.entries(wirelessInfo?.values || {}).filter(([, data]) => data['.type'] === 'wifi-iface' && data.ssid).map(([key, data]) => {
                 // radio
                 const currentRadio = radios.find(r => r.name === data.device);
                 const radio = data.device || null;
